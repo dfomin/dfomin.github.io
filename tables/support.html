@@ -208,7 +208,7 @@
     </p>
 
     <p class="hint">
-      Please include your <strong>app version</strong> (Settings → About), your
+      Please include your <strong>app version</strong> (at the bottom of the About page), your
       <strong>iOS version</strong>, and your <strong>device model</strong> —
       most questions can't be answered without them.
     </p>
@@ -250,11 +250,16 @@
   <div class="issue">
     <h3>Points or standings look wrong since the update</h3>
     <p>
-      A small number of tournaments lost their custom scoring settings during the move
-      to the new storage format. They can be set again from the tournament →
-      <strong>Edit</strong> → <strong>Scoring points system</strong> and
-      <strong>Ordering rules</strong>. If the tournament used a scoring system created
-      by hand and it is no longer listed, get in touch — it can be recovered.
+      A small number of tournaments lost their custom scoring settings when version 4.0
+      moved them to the new storage format. Version 4.4 and later restore them
+      automatically, so update to the latest version first.
+    </p>
+    <p>
+      If the app then names tournaments that may need a check, or a table still looks
+      wrong, open the tournament → <strong>Edit</strong> and look at
+      <strong>Points scoring system</strong> and <strong>Ordering rules</strong>. If a
+      scoring system created by hand is no longer listed, get in touch — it can be
+      recovered.
     </p>
   </div>
 
@@ -263,7 +268,9 @@
     <p>
       All data is stored on the device only. There is no account, no cloud copy and no
       backup held anywhere else, so deleting the app deletes the tournaments with it.
-      Unfortunately this cannot be recovered.
+      Unfortunately this cannot be recovered. To keep a copy of your data, open
+      <strong>Settings</strong> and tap <strong>Export Data</strong>. The app can't
+      import that file back yet.
     </p>
   </div>
 
@@ -278,17 +285,17 @@
 
   <details>
     <summary>Why is the "Cup" button disabled?</summary>
-    <p>Conversion to a cup is only possible before any games are added. You also need a power-of-two number of teams: 4, 8, 16, and so on. Add or remove teams until the count matches, then convert. Note that converting to a cup can't be undone.</p>
+    <p>Conversion to a cup is only possible before any games are added, and you need at least 2 teams. Any number of teams works: if the count is not 2, 4, 8, 16 and so on, some teams get a bye and advance to the next round without playing. Note that converting to a cup can't be undone.</p>
   </details>
 
   <details>
     <summary>How do I delete a tournament?</summary>
-    <p>Swipe left on the tournament in the tournament list.</p>
+    <p>Swipe left on the tournament in the tournament list and tap "Archive". To delete it for good, tap "Show hidden tournaments" at the bottom of the list, swipe left on the tournament there and tap "Delete", or "Restore" to bring it back.</p>
   </details>
 
   <details>
     <summary>How do I copy a tournament?</summary>
-    <p>Swipe left on the tournament in the tournament list and tap "Copy". A duplicate with all teams and settings is created, so you can change it without affecting the original.</p>
+    <p>Swipe left on the tournament in the tournament list and tap "Copy". A duplicate with all teams and settings is created, so you can change it without affecting the original. Saved teams stay saved in the copy.</p>
   </details>
 
   <h3>Teams and games</h3>
@@ -312,7 +319,7 @@
 
   <details>
     <summary>I can't find the correct points scoring system for my sport.</summary>
-    <p>You can create your own. Open your tournament → tap "Edit" → select "Scoring points system" → choose an existing system or create your own.</p>
+    <p>You can create your own. Open your tournament → tap "Edit" → select "Points scoring system" → choose an existing system or create your own.</p>
   </details>
 
   <details>
@@ -324,7 +331,8 @@
 
   <details>
     <summary>Where is my data stored? Can I back it up or share it?</summary>
-    <p>At this time all data is stored in your device's local storage. You will lose everything if you delete the app, and there is currently no way to back up, export or share a tournament.</p>
+    <p>All data is stored on your device, and deleting the app deletes it. To keep a copy, open Settings and tap "Export Data": it saves every tournament and team to one zip file that you can keep in Files or send to support. The app can't import that file back yet.</p>
+    <p>To share a league table, open the tournament and tap the share button. You can send it as an image or a PDF.</p>
   </details>
 
   <h3>Support and the project</h3>
