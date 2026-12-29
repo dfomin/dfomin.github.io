@@ -1,4 +1,4 @@
-import { GAMES, TIE_BREAK, playerStats, playersOf, playersTable, readGames, roundsOf, standings, tournamentsOf } from './stats.js';
+import { GAMES, TIE_BREAK, playerStats, playersOf, playersTable, readGames, roundsOf, standings, tournamentsOf, winRate } from './stats.js';
 
 const CLUB = 'ODS Tennis 2026';
 const bar = document.getElementById('bar');
@@ -116,6 +116,7 @@ function headerCell([short, key, name]) {
 
 function recordTable(title, rows, href, withTournaments = false) {
   const columns = [...(withTournaments ? [['T', 'tournaments', 'Tournaments']] : []), ...columnsOf(selection.kind)];
+  columns.splice(-2, 0, ['%', 'rate', 'Win rate']);
   return el('table', { class: 'records' },
     el('thead', {}, el('tr', {},
       el('th', { scope: 'col', class: 'name' }, title),
@@ -123,7 +124,7 @@ function recordTable(title, rows, href, withTournaments = false) {
       el('td', { class: 'arrow' }))),
     el('tbody', {}, rows.map((row) => el('tr', { onclick: (event) => { if (!event.target.closest('a')) follow(href(row)); } },
       el('th', { scope: 'row', class: 'name' }, el('a', { href: href(row) }, row.name)),
-      columns.map(([, key]) => el('td', { class: 'number' }, String(row[key]))),
+      columns.map(([, key]) => el('td', { class: `number ${key}` }, String(key === 'rate' ? winRate(row) : row[key]))),
       el('td', { class: 'arrow' }, chevron())))));
 }
 
@@ -145,7 +146,7 @@ function totals(total, tournaments) {
       ...(selection.kind === TIE_BREAK ? [] : [['Drawn', total.drawn]]),
       ['Lost', total.lost],
     ]),
-    numbers([['Scored', total.scored], ['Conceded', total.conceded]]));
+    numbers([['Win rate', `${winRate(total)}%`], ['Scored', total.scored], ['Conceded', total.conceded]]));
 }
 
 function kindSwitch() {

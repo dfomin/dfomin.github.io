@@ -87,6 +87,11 @@ export function record(games, player) {
   return total;
 }
 
+/** The share of games won, in whole percent. A draw is not a win. */
+export function winRate({ won, played }) {
+  return played ? Math.round((100 * won) / played) : 0;
+}
+
 export function playersOf(games) {
   return [...new Set(games.flatMap((game) => [game.home, game.away]))].sort((a, b) => a.localeCompare(b));
 }
