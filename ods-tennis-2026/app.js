@@ -115,8 +115,11 @@ function headerCell([short, key, name]) {
 }
 
 function recordTable(title, rows, href, withTournaments = false) {
-  const columns = [...(withTournaments ? [['T', 'tournaments', 'Tournaments']] : []), ...columnsOf(selection.kind)];
-  columns.splice(-2, 0, ['%', 'rate', 'Win rate']);
+  const columns = [
+    ['%', 'rate', 'Win rate'],
+    ...(withTournaments ? [['#', 'tournaments', 'Tournaments']] : []),
+    ...columnsOf(selection.kind),
+  ];
   return el('table', { class: 'records' },
     el('thead', {}, el('tr', {},
       el('th', { scope: 'col', class: 'name' }, title),
@@ -124,7 +127,7 @@ function recordTable(title, rows, href, withTournaments = false) {
       el('td', { class: 'arrow' }))),
     el('tbody', {}, rows.map((row) => el('tr', { onclick: (event) => { if (!event.target.closest('a')) follow(href(row)); } },
       el('th', { scope: 'row', class: 'name' }, el('a', { href: href(row) }, row.name)),
-      columns.map(([, key]) => el('td', { class: `number ${key}` }, String(key === 'rate' ? winRate(row) : row[key]))),
+      columns.map(([, key]) => el('td', { class: `number ${key}` }, key === 'rate' ? winRate(row) : String(row[key]))),
       el('td', { class: 'arrow' }, chevron())))));
 }
 

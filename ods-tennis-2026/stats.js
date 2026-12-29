@@ -87,9 +87,9 @@ export function record(games, player) {
   return total;
 }
 
-/** The share of games won, in whole percent. A draw is not a win. */
+/** The share of games won, in percent with one digit after the point. A draw is not a win. */
 export function winRate({ won, played }) {
-  return played ? Math.round((100 * won) / played) : 0;
+  return (played ? (100 * won) / played : 0).toFixed(1);
 }
 
 export function playersOf(games) {

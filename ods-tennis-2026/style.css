@@ -91,7 +91,7 @@ abbr { text-decoration: none; }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.9375rem; }
 .name { overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .number { width: 1.75rem; text-align: center; }
-.rate { width: 2rem; }
+.rate { width: 2.75rem; }
 .scored, .conceded { width: 2.25rem; }
 
 .records .name { padding-left: 16px; font-weight: 400; }
@@ -103,7 +103,7 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 
 .records tbody tr:last-child { background: none; }
 .records tbody tr > * { padding-block: 12px; }
 
-@media (max-width: 22.4rem) {
+@media (max-width: 23.4rem) {
   .records .tournaments, .records .played { display: none; }
 }
 
@@ -157,6 +157,6 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 
 }
 
 @media (min-width: 46rem) {
-  .number, .rate { width: 2.75rem; }
-  .scored, .conceded, .grid .difference, .grid .points { width: 3.25rem; }
+  .number { width: 2.75rem; }
+  .rate, .scored, .conceded, .grid .difference, .grid .points { width: 3.25rem; }
 }
