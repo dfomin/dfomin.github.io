@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dfomin.nailcraft",
+      "sha256_cert_fingerprints": [
+        "3E:D8:C1:00:81:C5:DF:01:2C:20:22:6A:48:B0:05:A9:3C:68:7E:60:62:1B:AF:29:91:D9:EF:75:10:89:0D:36"
+      ]
+    }
+  }
+]
